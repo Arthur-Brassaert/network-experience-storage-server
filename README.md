@@ -2,16 +2,20 @@
 
 **VIVES Network Experience · December 2026**
 
-We built a storage lab around two Dell PowerEdge R330 hosts, a mini PC for quorum and two DataON DNS-1600 disk shelves. TrueNAS runs as a VM in Proxmox and sees the shelf disks through an LSI SAS2308 controller passed through to the guest. The design goal was for either Dell host to take over storage.
+## My task
 
-My work included setting up the TrueNAS VM, troubleshooting PCI passthrough and shelf cabling with the teacher, matching and testing the drives, planning the ZFS mirrors, fixing TrueNAS networking and adding the NFS share at Datacenter level in Proxmox.
+My assignment was to provide shared VM storage over NFS for a three-node Proxmox cluster, using TrueNAS and two DataON DNS-1600 JBODs. The goal was for either Dell PowerEdge R330 host to run the TrueNAS VM and take over storage if the other host failed. Vex, the third node, was a mini PC used for quorum.
 
-| What we worked on | Result |
+## What I did
+
+I set up TrueNAS as a Proxmox VM and passed the LSI SAS2308 controller through to it so the guest could access the physical disks in both shelves. I also fixed TrueNAS networking so its update check worked again.
+
+| What I worked on | What I observed |
 | --- | --- |
-| Proxmox cluster and TrueNAS VM | Three-node quorum was observed. TrueNAS VM 100 started and detected the SAS2308 HBA. |
-| Disk visibility | Wither could see both shelves with Warden's shelf cables disconnected. The dual-host test gave incomplete SATA visibility. |
+| Proxmox cluster and TrueNAS VM | I verified that the three-node cluster had quorum and that TrueNAS VM 100 detected the SAS2308 HBA. |
+| Disk visibility | I tested the cabling with my teacher. Wither could see both shelves with Warden's shelf cables disconnected. Some SATA disks disappeared when both hosts were connected. |
 | Drive qualification | Jamie labelled the bays. I matched the drives by serial number and compared SMART data. The follow-up report contained 29 freshly completed extended tests. |
-| ZFS pool | TrueNAS showed `enderchest` online with 11 two-disk mirrors, two available spares and no known data errors. The planned bay pairs are in the [pool layout](docs/storage/pool-layout-and-disk-selection.md). |
+| ZFS pool | I planned mirrors across both shelves. I verified that TrueNAS showed `enderchest` online with 11 two-disk mirrors, two available spares and no known data errors. The planned bay pairs are in the [pool layout](docs/storage/pool-layout-and-disk-selection.md). |
 | Proxmox storage | I added the NFS share at Datacenter level and confirmed the storage was usable. A VM write and readback after restart and automatic host failover are still unrecorded. |
 
 ## Documentation
@@ -27,6 +31,6 @@ My work included setting up the TrueNAS VM, troubleshooting PCI passthrough and 
 
 ## Reused from the previous project
 
-The earlier *Opdracht Switching & Routing* project is the source for parts of the PCI mapping, JBOD cabling and TrueNAS/NFS procedures. The current guides identify what was reused and what changed for this setup. The [previous project archive](docs/previous-project/README.md) contains the Proxmox, JBOD and TrueNAS/NFS guides from that assignment.
+I reused parts of the PCI mapping, JBOD cabling and TrueNAS/NFS procedures from *Opdracht Switching & Routing*. I documented the changes in the current guides and kept the earlier storage guides in the [previous project archive](docs/previous-project/README.md).
 
 The original SMART captures and full hardware identifiers are held in the local project evidence archive.
