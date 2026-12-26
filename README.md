@@ -27,6 +27,6 @@ My work included setting up the TrueNAS VM, troubleshooting PCI passthrough and 
 
 ## Reused from the previous project
 
-The earlier *Opdracht Switching & Routing* project is the source for parts of the PCI mapping, JBOD cabling and TrueNAS/NFS procedures. The current guides identify what was reused and what changed for this setup. The [previous project archive](docs/previous-project/README.md) contains its README and all ten documentation files, including the Docker and application guides from that assignment.
+The earlier *Opdracht Switching & Routing* project is the source for parts of the PCI mapping, JBOD cabling and TrueNAS/NFS procedures. The current guides identify what was reused and what changed for this setup. The [previous project archive](docs/previous-project/README.md) contains the Proxmox, JBOD and TrueNAS/NFS guides from that assignment.
 
 The original SMART captures and full hardware identifiers are held in the local project evidence archive.

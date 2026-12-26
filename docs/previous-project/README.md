@@ -1,54 +1,14 @@
-# Opdracht Switching & Routing
+# Opdracht Switching & Routing — storage archive
 
 > Reused from last year's Switching & Routing project, May 2026. [Original file on GitHub](https://github.com/Jschacht06/opdracht-switching-routing/blob/280d6dd102c5f66abb5c1a0b92e9a6edef476c2c/README.md)
 >
-> This is the README from the previous lab, preserved with its linked guides. Addresses are shown as placeholders. Commands refer to the original project checkout. For this year's configuration, use the [Phase 2 overview](../../README.md).
-
-This repository contains the Docker stack and documentation for the switching and routing assignment environment. The project combines a small monitoring stack with Proxmox, TrueNAS, JBOD storage, and deployment documentation.
-
-The application side runs with Docker Compose:
-
-- Mosquitto MQTT broker
-- sensor simulator
-- Node-RED flows
-- InfluxDB dashboards and storage
-- Portainer
-
-The infrastructure side documents the Proxmox nodes, the TrueNAS VM, NFS storage, and the physical JBOD cabling.
-
-## Quick Start
-
-Pull the published images and start the Docker stack manually:
-
-```bash
-docker compose pull
-docker compose up -d
-```
-
-Deploy the full stack with the deployment script:
-
-```bash
-./deploy.sh
-```
-
-The CI/CD workflow builds the custom `sensors` image and publishes it to GitHub Container Registry. Docker Compose pulls that image during deployment. The stack is documented in [documentation/docker-compose.md](documentation/docker-compose.md).
-
-## Services
-
-| Service | URL | Notes |
-| --- | --- | --- |
-| Node-RED | `http://localhost:1880` or `http://<server-ip>:1880` | Flow editor and MQTT processing |
-| InfluxDB | `http://localhost:8086` or `http://<server-ip>:8086` | Time-series database and dashboards |
-| Portainer | `https://localhost:9443` or `https://<server-ip>:9443` | Docker management UI |
-| MQTT | `<server-ip>:1883` | Mosquitto broker |
-
-When Docker runs inside a VM, replace `localhost` with the VM IP address.
+> This archive covers the previous lab's Proxmox nodes, TrueNAS VM, NFS storage, and JBOD cabling. Addresses are shown as placeholders. For this year's configuration, use the [Phase 2 overview](../../README.md).
 
 ## Infrastructure
 
 | Host | Address | Role |
 | --- | --- | --- |
-| Zeus | `<previous-lab-address>:8006` | Proxmox node, mini PC that runs the standard project |
+| Zeus | `<previous-lab-address>:8006` | Proxmox node on a mini PC |
 | Artemis | `<previous-lab-address>:8006` | Proxmox node that currently hosts the TrueNAS VM |
 | Luc | `<previous-lab-address>:8006` | Proxmox node that was intended as the TrueNAS backup/failover node |
 | TrueNAS | `<previous-lab-address>` | Storage manager |
@@ -84,45 +44,6 @@ This design requires Luc to be physically present, healthy, and connected to the
 
 | Topic | File |
 | --- | --- |
-| Docker Compose stack | [documentation/docker-compose.md](documentation/docker-compose.md) |
-| CI/CD deployment | [documentation/CICD.md](documentation/CICD.md) |
 | Proxmox setup | [documentation/proxmox.md](documentation/proxmox.md) |
 | TrueNAS NFS setup | [documentation/truenas-nfs.md](documentation/truenas-nfs.md) |
 | JBOD cabling | [documentation/jbod.md](documentation/jbod.md) |
-| MQTT broker | [documentation/MQTT-broker.md](documentation/MQTT-broker.md) |
-| Node-RED | [documentation/Node-RED.md](documentation/Node-RED.md) |
-| InfluxDB | [documentation/InfluxDB.md](documentation/InfluxDB.md) |
-| Sensor script | [documentation/sensor-script.md](documentation/sensor-script.md) |
-| Reflection and division of work | [documentation/reflectie.md](documentation/reflectie.md) |
-
-## Useful Commands
-
-Start the stack:
-
-```bash
-docker compose up -d
-```
-
-Pull latest images:
-
-```bash
-docker compose pull
-```
-
-View logs:
-
-```bash
-docker compose logs -f
-```
-
-Stop the stack:
-
-```bash
-docker compose down
-```
-
-Redeploy:
-
-```bash
-./deploy.sh
-```
